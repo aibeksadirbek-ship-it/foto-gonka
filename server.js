@@ -17,15 +17,44 @@ let timerEndAt = null;
 const ADMIN_PIN = "2468";
 io.on("connection", socket => {
 
-    socket.on("admin:start", pin => {
-        if (pin !== ADMIN_PIN) {
-            socket.emit("admin:error", "PIN-код қате!");
-            return;
-        }
+    socket.on("admin:start", data => {
+    if (data.pin !== ADMIN_PIN) {
+        socket.emit("admin:error", "PIN-код қате!");
+        return;
+    }
 
-        gameActive = true;
-        io.emit("gameStatus", true);
-    });
+    let duration = Number(data.duration);
+
+    if (!Number.isFinite(duration) || duration < 60 || duration > 3600) {
+        socket.emit("admin:error", "Уақыт дұрыс таңдалмаған!");
+        return;
+    }
+
+    gameActive = true;
+    timerEndAt = Date.now() + duration * 1000;
+
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(() => {
+        let secondsLeft = Math.max(
+            0,
+            Math.ceil((timerEndAt - Date.now()) / 1000)
+        );
+
+        io.emit("timerTick", secondsLeft);
+
+        if (secondsLeft <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerEndAt = null;
+            gameActive = false;
+            io.emit("gameStatus", false);
+        }
+    }, 1000);
+
+    io.emit("gameStatus", true);
+    io.emit("timerTick", duration);
+});
 
     socket.on("admin:end", pin => {
         if (pin !== ADMIN_PIN) {
