@@ -141,6 +141,18 @@ button{
 <div class="control">
 <h3>🎛️ БАСҚАРУ ПАНЕЛІ</h3>
  <p id="gameStatus">🔴 ОЙЫН ӘЛІ БАСТАЛҒАН ЖОҚ</p>
+ <p>⏱️ ЖАРЫС УАҚЫТЫ</p>
+
+<select id="gameTime">
+    <option value="60">1 минут</option>
+    <option value="120">2 минут</option>
+    <option value="180">3 минут</option>
+    <option value="custom">Өз уақытым</option>
+</select>
+
+<input id="customTime" type="number"
+placeholder="Минут санын енгізіңіз"
+min="1" style="display:none">
 <button id="startGameBtn">🚦 ОЙЫНДЫ БАСТАУ</button>
 <button id="endGameBtn">🏁 ОЙЫНДЫ АЯҚТАУ</button>
 </div>
