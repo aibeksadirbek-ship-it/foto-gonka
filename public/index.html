@@ -312,7 +312,7 @@ document.getElementById("startGameBtn").onclick = async () => {
      alert("Уақытты дұрыс енгізіңіз!");
      return;
  }
-
+await showStartCountdown();
  socket.emit("admin:start", {
      pin: adminPin,
      duration: duration
