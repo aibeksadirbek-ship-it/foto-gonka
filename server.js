@@ -33,9 +33,13 @@ io.on("connection", socket => {
         return;
     }
 participantTeams.clear();
-    io.emit("scoreUpdate", {
-    red: 0,
-    blue: 0
+
+redScore = 0;
+blueScore = 0;
+
+io.emit("scoreUpdate", {
+    red: redScore,
+    blue: blueScore
 });
         gameActive = true;
     timerEndAt = Date.now() + duration * 1000;
