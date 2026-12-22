@@ -140,6 +140,7 @@ button{
 
 <div class="control">
 <h3>🎛️ БАСҚАРУ ПАНЕЛІ</h3>
+ <p id="gameStatus">🔴 ОЙЫН ӘЛІ БАСТАЛҒАН ЖОҚ</p>
 <button id="startGameBtn">🚦 ОЙЫНДЫ БАСТАУ</button>
 <button id="endGameBtn">🏁 ОЙЫНДЫ АЯҚТАУ</button>
 </div>
@@ -161,6 +162,12 @@ for(let i=1;i<=100;i++){
 }
 
 const socket = io();
+  socket.on("gameStatus", active => {
+ const status = document.getElementById("gameStatus");
+ if (status) {
+  status.textContent = active ? "🟢 ОЙЫН ЖҮРІП ЖАТЫР" : "🔴 ОЙЫН АЯҚТАЛДЫ";
+ }
+});
 socket.on("newPhoto", data => {
  const slots = document.getElementById(data.team + "Slots");
  if(!slots) return;
