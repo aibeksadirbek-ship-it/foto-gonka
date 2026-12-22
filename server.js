@@ -12,6 +12,8 @@ const upload = multer({
 const server = http.createServer(app);
 const io = new Server(server);
 let gameActive = false;
+let timerInterval = null;
+let timerEndAt = null;
 const ADMIN_PIN = "2468";
 io.on("connection", socket => {
 
