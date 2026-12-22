@@ -12,6 +12,7 @@ const upload = multer({
 const server = http.createServer(app);
 const io = new Server(server);
 let gameActive = false;
+const participantTeams = new Map();
 let timerInterval = null;
 let timerEndAt = null;
 const ADMIN_PIN = "2468";
@@ -29,7 +30,7 @@ io.on("connection", socket => {
         socket.emit("admin:error", "Уақыт дұрыс таңдалмаған!");
         return;
     }
-
+participantTeams.clear();
     gameActive = true;
     timerEndAt = Date.now() + duration * 1000;
 
