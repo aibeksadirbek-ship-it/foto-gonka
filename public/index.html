@@ -144,6 +144,17 @@ button{
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+ new QRCode(document.getElementById("redQR"), {
+ text: window.location.origin + "/join?team=red",
+ width: 130,
+ height: 130
+});
+
+new QRCode(document.getElementById("blueQR"), {
+ text: window.location.origin + "/join?team=blue",
+ width: 130,
+ height: 130
+});
 for(let i=1;i<=100;i++){
  document.getElementById("redSlots").innerHTML +=
  `<div class="slot">${i}</div>`;
