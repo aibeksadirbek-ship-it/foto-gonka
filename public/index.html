@@ -189,6 +189,14 @@ gameTime.onchange = () => {
         gameTime.value === "custom" ? "inline-block" : "none";
 };
 const socket = io();
+  socket.on("timerTick", seconds => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+
+    document.getElementById("countdown").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(remainingSeconds).padStart(2, "0");
+});
   socket.on("gameStatus", active => {
  const status = document.getElementById("gameStatus");
  if (status) {
@@ -226,7 +234,23 @@ socket.on("newPhoto", data => {
 const adminPin = prompt("Ұйымдастырушы PIN-кодын енгізіңіз:");
 
 document.getElementById("startGameBtn").onclick = () => {
- socket.emit("admin:start", adminPin);
+ let duration;
+
+ if (gameTime.value === "custom") {
+     duration = Number(customTime.value) * 60;
+ } else {
+     duration = Number(gameTime.value);
+ }
+
+ if (!duration || duration < 60 || duration > 3600) {
+     alert("Уақытты дұрыс енгізіңіз!");
+     return;
+ }
+
+ socket.emit("admin:start", {
+     pin: adminPin,
+     duration: duration
+ });
 };
 
 document.getElementById("endGameBtn").onclick = () => {
