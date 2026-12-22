@@ -190,29 +190,33 @@ min="1" style="display:none">
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="/socket.io/socket.io.js"></script>
- <script>
- document.getElementById("redQR").innerHTML =
- '<img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=' +
- encodeURIComponent(window.location.origin + '/join?team=red') + '">';
+<script>
+document.getElementById("redQR").innerHTML =
+'<img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=' +
+encodeURIComponent(window.location.origin + '/join?team=red') + '">';
 
 document.getElementById("blueQR").innerHTML =
- '<img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=' +
- encodeURIComponent(window.location.origin + '/join?team=blue') + '">';
-for(let i=1;i<=100;i++){
- document.getElementById("redSlots").innerHTML +=
- `<div class="slot">${i}</div>`;
- document.getElementById("blueSlots").innerHTML +=
- `<div class="slot">${i}</div>`;
+'<img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=' +
+encodeURIComponent(window.location.origin + '/join?team=blue') + '">';
+
+for (let i = 1; i <= 100; i++) {
+    document.getElementById("redSlots").innerHTML +=
+    `<div class="slot">${i}</div>`;
+
+    document.getElementById("blueSlots").innerHTML +=
+    `<div class="slot">${i}</div>`;
 }
+
 const gameTime = document.getElementById("gameTime");
 const customTime = document.getElementById("customTime");
+const socket = io();
 
 gameTime.onchange = () => {
     customTime.style.display =
         gameTime.value === "custom" ? "inline-block" : "none";
 };
-const socket = io();
-  socket.on("timerTick", seconds => {
+
+socket.on("timerTick", seconds => {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
 
@@ -220,7 +224,8 @@ const socket = io();
         String(minutes).padStart(2, "0") + ":" +
         String(remainingSeconds).padStart(2, "0");
 });
-  async function showStartCountdown() {
+
+async function showStartCountdown() {
     const overlay = document.getElementById("startCountdown");
     const number = document.getElementById("countdownNumber");
 
@@ -243,40 +248,27 @@ const socket = io();
 
     overlay.style.display = "none";
 }
-  socket.on("gameStatus", active => {
- const status = document.getElementById("gameStatus");
- if (status) {
-  status.textContent = active ? "🟢 ОЙЫН ЖҮРІП ЖАТЫР" : "🔴 ОЙЫН АЯҚТАЛДЫ";
- }
+
+socket.on("gameStatus", active => {
+    document.getElementById("gameStatus").textContent =
+        active ? "🟢 ОЙЫН ЖҮРІП ЖАТЫР" : "🔴 ОЙЫН АЯҚТАЛДЫ";
 });
+
 socket.on("newPhoto", data => {
- const slots = document.getElementById(data.team + "Slots");
- if(!slots) return;
+    const slots = document.getElementById(data.team + "Slots");
+    if (!slots) return;
 
- const emptySlot = Array.from(slots.children)
-  .find(slot => !slot.querySelector("img"));
+    const emptySlot = Array.from(slots.children)
+        .find(slot => !slot.querySelector("img"));
 
- if(!emptySlot) return;
+    if (!emptySlot) return;
 
- emptySlot.innerHTML = `
-  <img src="${data.photo}"
-  style="width:100%;height:100%;object-fit:cover;border-radius:4px">
- `;
+    emptySlot.innerHTML = `
+        <img src="${data.photo}"
+        style="width:100%;height:100%;object-fit:cover;border-radius:4px">
+    `;
 });
-socket.on("newPhoto", data => {
- const slots = document.getElementById(data.team + "Slots");
- if(!slots) return;
 
- const emptySlot = Array.from(slots.children)
-  .find(slot => !slot.querySelector("img"));
-
- if(!emptySlot) return;
-
- emptySlot.innerHTML = `
-  <img src="${data.photo}"
-  style="width:100%;height:100%;object-fit:cover;border-radius:4px">
- `;
-});
 const adminPin = prompt("Ұйымдастырушы PIN-кодын енгізіңіз:");
 
 document.getElementById("startGameBtn").onclick = async () => {
@@ -299,34 +291,16 @@ document.getElementById("startGameBtn").onclick = async () => {
         pin: adminPin,
         duration: duration
     });
-document.getElementById("startGameBtn").onclick = async () => {
- let duration;
-
- if (gameTime.value === "custom") {
-     duration = Number(customTime.value) * 60;
- } else {
-     duration = Number(gameTime.value);
- }
-
- if (!duration || duration < 60 || duration > 3600) {
-     alert("Уақытты дұрыс енгізіңіз!");
-     return;
- }
-await showStartCountdown();
- socket.emit("admin:start", {
-     pin: adminPin,
-     duration: duration
- });
 };
 
 document.getElementById("endGameBtn").onclick = () => {
- socket.emit("admin:end", adminPin);
+    socket.emit("admin:end", adminPin);
 };
 
 socket.on("admin:error", message => {
- alert(message);
+    alert(message);
 });
- </script>
+</script>
 <div id="startCountdown" class="countdown-overlay">
     <div id="countdownNumber">3</div>
 </div>
