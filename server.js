@@ -11,6 +11,7 @@ const upload = multer({
 });
 const server = http.createServer(app);
 const io = new Server(server);
+let gameActive = false;
 app.post("/upload", upload.single("photo"), (req, res) => {
     const team = req.body.team;
 
