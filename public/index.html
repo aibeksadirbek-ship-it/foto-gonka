@@ -139,6 +139,43 @@ button{
     60% { transform: scale(1.2); opacity: 1; }
     100% { transform: scale(1); opacity: 1; }
 }
+.race-progress {
+    width: 100%;
+    margin: 12px 0 18px;
+    position: relative;
+}
+
+.progress-track {
+    width: 100%;
+    height: 14px;
+    background: #333;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #777;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+.red-fill {
+    background: linear-gradient(90deg, #ff3030, #ff7777);
+}
+
+.blue-fill {
+    background: linear-gradient(90deg, #008cff, #55ccff);
+}
+
+.race-car {
+    font-size: 25px;
+    position: relative;
+    left: 0%;
+    width: fit-content;
+    transition: left 0.5s ease;
+    margin-bottom: 3px;
+}
 </style>
 </head>
 
@@ -155,6 +192,12 @@ button{
 </div>
  <h2>🔴 КОМАНДА КРАСНЫЙ</h2>
 <div class="count">0 / 100</div>
+ <div class="race-progress">
+    <div class="race-car" id="redCar">🏎️</div>
+    <div class="progress-track">
+        <div class="progress-fill red-fill" id="redProgress"></div>
+    </div>
+</div>
 <div class="slots" id="redSlots"></div>
 </section>
 
@@ -165,6 +208,12 @@ button{
  <p>КӨК КОМАНДАҒА ҚОСЫЛУ</p>
 </div>
  <div class="count">0 / 100</div>
+ <div class="race-progress">
+    <div class="race-car" id="blueCar">🏎️</div>
+    <div class="progress-track">
+        <div class="progress-fill blue-fill" id="blueProgress"></div>
+    </div>
+</div>
 <div class="slots" id="blueSlots"></div>
 </section>
 
