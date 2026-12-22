@@ -144,17 +144,13 @@ button{
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
- new QRCode(document.getElementById("redQR"), {
- text: window.location.origin + "/join?team=red",
- width: 130,
- height: 130
-});
+ document.getElementById("redQR").innerHTML =
+ '<img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=' +
+ encodeURIComponent(window.location.origin + '/join?team=red') + '">';
 
-new QRCode(document.getElementById("blueQR"), {
- text: window.location.origin + "/join?team=blue",
- width: 130,
- height: 130
-});
+document.getElementById("blueQR").innerHTML =
+ '<img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=' +
+ encodeURIComponent(window.location.origin + '/join?team=blue') + '">';
 for(let i=1;i<=100;i++){
  document.getElementById("redSlots").innerHTML +=
  `<div class="slot">${i}</div>`;
