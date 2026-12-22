@@ -200,7 +200,12 @@ formData.append("participantNumber", participantNumber);
     body:formData
    });
 
-   if(!response.ok) throw new Error();
+   const result = await response.json();
+
+if (!response.ok) {
+    alert(result.error || "Фото жіберілмеді!");
+    return;
+}
 
    alert("Фото жіберілді!");
   }catch(error){
