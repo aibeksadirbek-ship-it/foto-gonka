@@ -173,7 +173,7 @@ async function takePhoto(){
   const formData = new FormData();
   formData.append("photo", blob, "photo.jpg");
   formData.append("team", new URLSearchParams(location.search).get("team"));
-
+formData.append("participantNumber", participantNumber);
   try{
    const response = await fetch("/upload", {
     method:"POST",
