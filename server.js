@@ -107,7 +107,16 @@ app.post("/upload", upload.single("photo"), (req, res) => {
         req.file.buffer.toString("base64");
 
     participantTeams.set(participantNumber, team);
+const redScore = [...participantTeams.values()]
+    .filter(t => t === "red").length;
 
+const blueScore = [...participantTeams.values()]
+    .filter(t => t === "blue").length;
+
+io.emit("scoreUpdate", {
+    red: redScore,
+    blue: blueScore
+});
     io.emit("newPhoto", { team, photo });
 
     res.json({ success: true });
