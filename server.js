@@ -14,7 +14,9 @@ const io = new Server(server);
 let gameActive = false;
 app.post("/upload", upload.single("photo"), (req, res) => {
     const team = req.body.team;
-
+if (!gameActive) {
+    return res.status(403).json({ error: "Ойын әлі басталған жоқ!" });
+}
     if (team !== "red" && team !== "blue") {
         return res.status(400).json({ error: "Команда қате!" });
     }
