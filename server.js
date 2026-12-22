@@ -5,6 +5,10 @@ const { Server } = require("socket.io");
 const path = require("path");
 
 const app = express();
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 10 * 1024 * 1024 }
+});
 const server = http.createServer(app);
 const io = new Server(server);
 
