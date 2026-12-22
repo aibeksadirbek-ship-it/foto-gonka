@@ -124,6 +124,12 @@ app.get("/join", (req, res) => {
 
 <video id="camera" autoplay playsinline style="width:100%;max-width:400px;border-radius:15px"></video>
 <br><br>
+<h3>Қатысушының нөмірі:</h3>
+<input id="participantNumber" type="number"
+min="1" max="100" placeholder="Нөмірін енгізіңіз"
+style="padding:15px;font-size:22px;width:200px;text-align:center">
+<br><br>
+<br><br>
 
 <button onclick="takePhoto()" style="padding:15px 25px;background:#ff3344;color:white;border:0;border-radius:12px;font-size:18px;font-weight:bold">
 📸 ФОТО ТҮСІРУ
