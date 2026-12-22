@@ -56,15 +56,20 @@ io.on("connection", socket => {
     io.emit("timerTick", duration);
 });
 
-    socket.on("admin:end", pin => {
-        if (pin !== ADMIN_PIN) {
-            socket.emit("admin:error", "PIN-код қате!");
-            return;
-        }
+   socket.on("admin:end", pin => {
+    if (pin !== ADMIN_PIN) {
+        socket.emit("admin:error", "PIN-код қате!");
+        return;
+    }
 
-        gameActive = false;
-        io.emit("gameStatus", false);
-    });
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerEndAt = null;
+    gameActive = false;
+
+    io.emit("gameStatus", false);
+    io.emit("timerTick", 0);
+});
 
 });
 app.post("/upload", upload.single("photo"), (req, res) => {
