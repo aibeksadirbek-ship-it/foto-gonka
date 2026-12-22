@@ -75,11 +75,28 @@ participantTeams.clear();
 });
 app.post("/upload", upload.single("photo"), (req, res) => {
     const team = req.body.team;
-if (!gameActive) {
-    return res.status(403).json({ error: "Ойын әлі басталған жоқ!" });
-}
+    const participantNumber = Number(req.body.participantNumber);
+
+    if (!gameActive) {
+        return res.status(403).json({ error: "Ойын әлі басталған жоқ!" });
+    }
+
     if (team !== "red" && team !== "blue") {
         return res.status(400).json({ error: "Команда қате!" });
+    }
+
+    if (!Number.isInteger(participantNumber) ||
+        participantNumber < 1 || participantNumber > 100) {
+        return res.status(400).json({ error: "Қатысушы нөмірі қате!" });
+    }
+
+    if (participantTeams.has(participantNumber)) {
+        const registeredTeam = participantTeams.get(participantNumber);
+        const teamName = registeredTeam === "red" ? "ҚЫЗЫЛ" : "КӨК";
+
+        return res.status(409).json({
+            error: `Бұл қатысушы ${teamName} командасында тіркелген!`
+        });
     }
 
     if (!req.file || !req.file.mimetype.startsWith("image/")) {
@@ -88,6 +105,8 @@ if (!gameActive) {
 
     const photo = "data:" + req.file.mimetype + ";base64," +
         req.file.buffer.toString("base64");
+
+    participantTeams.set(participantNumber, team);
 
     io.emit("newPhoto", { team, photo });
 
