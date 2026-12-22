@@ -59,6 +59,19 @@ io.emit("scoreUpdate", {
             timerInterval = null;
             timerEndAt = null;
             gameActive = false;
+            let winner = "draw";
+
+if (redScore > blueScore) {
+    winner = "red";
+} else if (blueScore > redScore) {
+    winner = "blue";
+}
+
+io.emit("winner", {
+    team: winner,
+    red: redScore,
+    blue: blueScore
+});
             io.emit("gameStatus", false);
         }
     }, 1000);
