@@ -91,10 +91,6 @@ app.post("/upload", upload.single("photo"), (req, res) => {
         return res.status(400).json({ error: "Команда қате!" });
     }
 
-    if (!Number.isInteger(participantNumber) ||
-        participantNumber < 1 || participantNumber > 100) {
-        return res.status(400).json({ error: "Қатысушы нөмірі қате!" });
-    }
 
     if (participantTeams.has(participantNumber)) {
         const registeredTeam = participantTeams.get(participantNumber);
