@@ -116,6 +116,29 @@ button{
     text-shadow: 0 0 20px #00eaff;
     letter-spacing: 5px;
 }
+.countdown-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+#countdownNumber {
+    font-size: 35vw;
+    font-weight: 1000;
+    color: #ff3030;
+    text-shadow: 0 0 30px currentColor, 0 0 80px currentColor;
+    animation: countPop 0.8s ease-in-out;
+}
+
+@keyframes countPop {
+    0% { transform: scale(0.2); opacity: 0; }
+    60% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
 </style>
 </head>
 
