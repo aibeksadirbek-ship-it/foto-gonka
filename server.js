@@ -15,7 +15,7 @@ let gameActive = false;
 const participantTeams = new Map();
 let timerInterval = null;
 let timerEndAt = null;
-const ADMIN_PIN = "2468";
+const ADMIN_PIN = "1515";
 io.on("connection", socket => {
 
     socket.on("admin:start", data => {
