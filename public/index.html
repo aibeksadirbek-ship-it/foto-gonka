@@ -140,7 +140,8 @@ button{
 
 <div class="control">
 <h3>🎛️ БАСҚАРУ ПАНЕЛІ</h3>
-<p>Ойын дайындалуда...</p>
+<button id="startGameBtn">🚦 ОЙЫНДЫ БАСТАУ</button>
+<button id="endGameBtn">🏁 ОЙЫНДЫ АЯҚТАУ</button>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="/socket.io/socket.io.js"></script>
@@ -160,7 +161,6 @@ for(let i=1;i<=100;i++){
 }
 
 const socket = io();
-
 socket.on("newPhoto", data => {
  const slots = document.getElementById(data.team + "Slots");
  if(!slots) return;
@@ -175,7 +175,28 @@ socket.on("newPhoto", data => {
   style="width:100%;height:100%;object-fit:cover;border-radius:4px">
  `;
 });
-</script>
+socket.on("newPhoto", data => {
+ const slots = document.getElementById(data.team + "Slots");
+ if(!slots) return;
+
+ const emptySlot = Array.from(slots.children)
+  .find(slot => !slot.querySelector("img"));
+
+ if(!emptySlot) return;
+
+ emptySlot.innerHTML = `
+  <img src="${data.photo}"
+  style="width:100%;height:100%;object-fit:cover;border-radius:4px">
+ `;
+});
+document.getElementById("startGameBtn").onclick = () => {
+ socket.emit("admin:start");
+};
+
+document.getElementById("endGameBtn").onclick = () => {
+ socket.emit("admin:end");
+};
+ </script>
 
 </body>
 </html>
