@@ -307,6 +307,8 @@ gameTime.onchange = () => {
         gameTime.value === "custom" ? "inline-block" : "none";
 };
 
+let finishSoundPlayed = false;
+
 socket.on("timerTick", seconds => {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
@@ -314,6 +316,15 @@ socket.on("timerTick", seconds => {
     document.getElementById("countdown").textContent =
         String(minutes).padStart(2, "0") + ":" +
         String(remainingSeconds).padStart(2, "0");
+
+    if (seconds > 0) {
+        finishSoundPlayed = false;
+    }
+
+    if (seconds === 0 && !finishSoundPlayed) {
+        finishSoundPlayed = true;
+        playStartSound();
+    }
 });
 
 async function showStartCountdown() {
