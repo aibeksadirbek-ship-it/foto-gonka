@@ -356,7 +356,24 @@ socket.on("gameStatus", active => {
     document.getElementById("gameStatus").textContent =
         active ? "🟢 ОЙЫН ЖҮРІП ЖАТЫР" : "🔴 ОЙЫН АЯҚТАЛДЫ";
 });
+socket.on("winner", data => {
+    const screen = document.getElementById("winnerScreen");
+    const title = document.getElementById("winnerTitle");
+    const score = document.getElementById("winnerScore");
 
+    screen.style.display = "flex";
+
+    if (data.team === "draw") {
+        title.textContent = "🤝 ТЕҢ ОЙЫН!";
+    } else if (data.team === "red") {
+        title.textContent = "🔴 ҚЫЗЫЛ КОМАНДА ЖЕҢІМПАЗ!";
+    } else {
+        title.textContent = "🔵 КӨК КОМАНДА ЖЕҢІМПАЗ!";
+    }
+
+    score.textContent =
+        "🔴 " + data.red + " : " + data.blue + " 🔵";
+});
 socket.on("newPhoto", data => {
  playStartSound();
     const slots = document.getElementById(data.team + "Slots");
@@ -407,6 +424,23 @@ socket.on("admin:error", message => {
 </script>
 <div id="startCountdown" class="countdown-overlay">
     <div id="countdownNumber">3</div>
+</div>
+<div id="winnerScreen" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    z-index:10000;
+    color:white;
+    text-align:center;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+">
+    <h1>🏆 ЖАРЫС НӘТИЖЕСІ</h1>
+    <h2 id="winnerTitle"></h2>
+    <h2 id="winnerScore"></h2>
+    <div style="font-size:100px;">🏆</div>
 </div>
 </body>
 </html>
