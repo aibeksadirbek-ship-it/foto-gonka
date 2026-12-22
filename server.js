@@ -169,12 +169,7 @@ async function openCamera(){
  }
 }
 async function takePhoto(){
- const participantNumber = document.getElementById("participantNumber").value;
 
- if (!participantNumber || participantNumber < 1 || participantNumber > 100) {
-  alert("Қатысушының 1–100 аралығындағы нөмірін енгізіңіз!");
-  return;
- }
  const video = document.getElementById("camera");
  const canvas = document.getElementById("photoCanvas");
 
