@@ -190,6 +190,7 @@ async function takePhoto(){
 
  if(!video.srcObject || video.videoWidth === 0){
   alert("Алдымен камераны ашыңыз!");
+  button.disabled = false;
   return;
  }
 
