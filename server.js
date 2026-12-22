@@ -60,7 +60,13 @@ app.get("/join", (req, res) => {
 <br><br>
 
 <video id="camera" autoplay playsinline style="width:100%;max-width:400px;border-radius:15px"></video>
+<br><br>
 
+<button onclick="takePhoto()" style="padding:15px 25px;background:#ff3344;color:white;border:0;border-radius:12px;font-size:18px;font-weight:bold">
+📸 ФОТО ТҮСІРУ
+</button>
+
+<canvas id="photoCanvas" style="display:none"></canvas>
 <script>
 async function openCamera(){
  try{
@@ -72,6 +78,40 @@ async function openCamera(){
  }catch(error){
   alert("Камераға рұқсат берілмеді!");
  }
+}
+async function takePhoto(){
+ const video = document.getElementById("camera");
+ const canvas = document.getElementById("photoCanvas");
+
+ if(!video.srcObject || video.videoWidth === 0){
+  alert("Алдымен камераны ашыңыз!");
+  return;
+ }
+
+ canvas.width = video.videoWidth;
+ canvas.height = video.videoHeight;
+
+ const ctx = canvas.getContext("2d");
+ ctx.drawImage(video, 0, 0);
+
+ canvas.toBlob(async blob => {
+  const formData = new FormData();
+  formData.append("photo", blob, "photo.jpg");
+  formData.append("team", new URLSearchParams(location.search).get("team"));
+
+  try{
+   const response = await fetch("/upload", {
+    method:"POST",
+    body:formData
+   });
+
+   if(!response.ok) throw new Error();
+
+   alert("Фото жіберілді!");
+  }catch(error){
+   alert("Фото жіберілмеді. Қайталап көріңіз!");
+  }
+ }, "image/jpeg", 0.8);
 }
 </script>
         </body>
