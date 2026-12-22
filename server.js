@@ -92,15 +92,6 @@ app.post("/upload", upload.single("photo"), (req, res) => {
     }
 
 
-    if (participantTeams.has(participantNumber)) {
-        const registeredTeam = participantTeams.get(participantNumber);
-        const teamName = registeredTeam === "red" ? "ҚЫЗЫЛ" : "КӨК";
-
-        return res.status(409).json({
-            error: `Бұл қатысушы ${teamName} командасында тіркелген!`
-        });
-    }
-
     if (!req.file || !req.file.mimetype.startsWith("image/")) {
         return res.status(400).json({ error: "Фото табылмады!" });
     }
