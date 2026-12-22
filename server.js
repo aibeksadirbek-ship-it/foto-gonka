@@ -182,7 +182,9 @@ async function openCamera(){
  }
 }
 async function takePhoto(){
-
+ const button = document.querySelector('button[onclick="takePhoto()"]');
+ if (button.disabled) return;
+ button.disabled = true;
  const video = document.getElementById("camera");
  const canvas = document.getElementById("photoCanvas");
 
@@ -211,10 +213,11 @@ async function takePhoto(){
 
 if (!response.ok) {
     alert(result.error || "Фото жіберілмеді!");
+   button.disabled = false;
     return;
 }
 
-   alert("Фото жіберілді!");
+
   }catch(error){
    alert("Фото жіберілмеді. Қайталап көріңіз!");
   }
