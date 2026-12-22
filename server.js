@@ -15,12 +15,22 @@ let gameActive = false;
 const ADMIN_PIN = "2468";
 io.on("connection", socket => {
 
-    socket.on("admin:start", () => {
+    socket.on("admin:start", pin => {
+        if (pin !== ADMIN_PIN) {
+            socket.emit("admin:error", "PIN-код қате!");
+            return;
+        }
+
         gameActive = true;
         io.emit("gameStatus", true);
     });
 
-    socket.on("admin:end", () => {
+    socket.on("admin:end", pin => {
+        if (pin !== ADMIN_PIN) {
+            socket.emit("admin:error", "PIN-код қате!");
+            return;
+        }
+
         gameActive = false;
         io.emit("gameStatus", false);
     });
