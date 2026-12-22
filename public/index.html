@@ -196,13 +196,19 @@ socket.on("newPhoto", data => {
   style="width:100%;height:100%;object-fit:cover;border-radius:4px">
  `;
 });
+const adminPin = prompt("Ұйымдастырушы PIN-кодын енгізіңіз:");
+
 document.getElementById("startGameBtn").onclick = () => {
- socket.emit("admin:start");
+ socket.emit("admin:start", adminPin);
 };
 
 document.getElementById("endGameBtn").onclick = () => {
- socket.emit("admin:end");
+ socket.emit("admin:end", adminPin);
 };
+
+socket.on("admin:error", message => {
+ alert(message);
+});
  </script>
 
 </body>
