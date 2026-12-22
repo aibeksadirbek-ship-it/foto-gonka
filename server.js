@@ -11,7 +11,24 @@ const upload = multer({
 });
 const server = http.createServer(app);
 const io = new Server(server);
+app.post("/upload", upload.single("photo"), (req, res) => {
+    const team = req.body.team;
 
+    if (team !== "red" && team !== "blue") {
+        return res.status(400).json({ error: "Команда қате!" });
+    }
+
+    if (!req.file || !req.file.mimetype.startsWith("image/")) {
+        return res.status(400).json({ error: "Фото табылмады!" });
+    }
+
+    const photo = "data:" + req.file.mimetype + ";base64," +
+        req.file.buffer.toString("base64");
+
+    io.emit("newPhoto", { team, photo });
+
+    res.json({ success: true });
+});
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/", (req, res) => {
