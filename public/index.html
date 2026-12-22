@@ -259,7 +259,24 @@ for (let i = 1; i <= 100; i++) {
 const gameTime = document.getElementById("gameTime");
 const customTime = document.getElementById("customTime");
 const socket = io();
+socket.on("scoreUpdate", scores => {
+ document.querySelector(".team.red .count").textContent =
+    scores.red + " / 100";
 
+document.querySelector(".team.blue .count").textContent =
+    scores.blue + " / 100";  
+ document.getElementById("redProgress").style.width =
+        scores.red + "%";
+
+    document.getElementById("blueProgress").style.width =
+        scores.blue + "%";
+
+    document.getElementById("redCar").style.left =
+        scores.red + "%";
+
+    document.getElementById("blueCar").style.left =
+        scores.blue + "%";
+});
 gameTime.onchange = () => {
     customTime.style.display =
         gameTime.value === "custom" ? "inline-block" : "none";
