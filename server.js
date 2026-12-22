@@ -12,6 +12,19 @@ const upload = multer({
 const server = http.createServer(app);
 const io = new Server(server);
 let gameActive = false;
+io.on("connection", socket => {
+
+    socket.on("admin:start", () => {
+        gameActive = true;
+        io.emit("gameStatus", true);
+    });
+
+    socket.on("admin:end", () => {
+        gameActive = false;
+        io.emit("gameStatus", false);
+    });
+
+});
 app.post("/upload", upload.single("photo"), (req, res) => {
     const team = req.body.team;
 if (!gameActive) {
