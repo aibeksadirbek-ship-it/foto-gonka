@@ -172,7 +172,13 @@ for(let i=1;i<=100;i++){
  document.getElementById("blueSlots").innerHTML +=
  `<div class="slot">${i}</div>`;
 }
+const gameTime = document.getElementById("gameTime");
+const customTime = document.getElementById("customTime");
 
+gameTime.onchange = () => {
+    customTime.style.display =
+        gameTime.value === "custom" ? "inline-block" : "none";
+};
 const socket = io();
   socket.on("gameStatus", active => {
  const status = document.getElementById("gameStatus");
