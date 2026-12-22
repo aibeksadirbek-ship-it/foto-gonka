@@ -31,6 +31,27 @@ app.get("/join", (req, res) => {
             <h1>📸 ФОТО ГОНКА</h1>
             <h2>${team === "red" ? "🔴 ҚЫЗЫЛ КОМАНДА" : "🔵 КӨК КОМАНДА"}</h2>
             <p>Сіз командаға қосылдыңыз!</p>
+            <button onclick="openCamera()" style="padding:15px 25px;background:#00d9ff;border:0;border-radius:12px;font-size:18px;font-weight:bold">
+📸 КАМЕРАНЫ АШУ
+</button>
+
+<br><br>
+
+<video id="camera" autoplay playsinline style="width:100%;max-width:400px;border-radius:15px"></video>
+
+<script>
+async function openCamera(){
+ try{
+  const stream = await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:"environment"},
+   audio:false
+  });
+  document.getElementById("camera").srcObject = stream;
+ }catch(error){
+  alert("Камераға рұқсат берілмеді!");
+ }
+}
+</script>
         </body>
         </html>
     `);
