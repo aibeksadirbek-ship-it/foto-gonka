@@ -1,1 +1,116 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ФОТО ГОНКА</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d19;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+header{
+ padding:18px;
+ font-size:42px;
+ font-weight:900;
+ letter-spacing:4px;
+ color:#fff;
+ text-shadow:0 0 20px #00d9ff;
+}
+.teams{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ padding:12px;
+}
+.team{
+ min-height:75vh;
+ border-radius:18px;
+ padding:15px;
+}
+.red{
+ background:linear-gradient(160deg,#8c101b,#26060b);
+ border:2px solid #ff3344;
+}
+.blue{
+ background:linear-gradient(160deg,#064a9c,#06152c);
+ border:2px solid #168cff;
+}
+.team h2{font-size:28px}
+.count{font-size:22px;margin:15px}
+.slots{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:5px;
+}
+.slot{
+ aspect-ratio:1;
+ background:#ffffff18;
+ border:1px solid #ffffff30;
+ border-radius:7px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#aaa;
+ font-size:13px;
+}
+.control{
+ margin:15px auto;
+ padding:15px;
+ background:#172238;
+ border:1px solid #52617b;
+ border-radius:14px;
+ max-width:350px;
+}
+button{
+ padding:13px 25px;
+ border:0;
+ border-radius:10px;
+ background:#00d9ff;
+ font-size:17px;
+ font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>📸 ФОТО ГОНКА</header>
+
+<div class="teams">
+
+<section class="team red">
+<h2>🔴 КОМАНДА КРАСНЫЙ</h2>
+<div class="count">0 / 100</div>
+<div class="slots" id="redSlots"></div>
+</section>
+
+<section class="team blue">
+<h2>🔵 КОМАНДА СИНИЙ</h2>
+<div class="count">0 / 100</div>
+<div class="slots" id="blueSlots"></div>
+</section>
+
+</div>
+
+<div class="control">
+<h3>🎛️ БАСҚАРУ ПАНЕЛІ</h3>
+<p>Ойын дайындалуда...</p>
+</div>
+
+<script>
+for(let i=1;i<=100;i++){
+ document.getElementById("redSlots").innerHTML +=
+ `<div class="slot">${i}</div>`;
+ document.getElementById("blueSlots").innerHTML +=
+ `<div class="slot">${i}</div>`;
+}
+</script>
+
+</body>
+</html>
