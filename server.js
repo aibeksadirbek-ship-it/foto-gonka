@@ -221,6 +221,7 @@ if (!response.ok) {
   }catch(error){
    alert("Фото жіберілмеді. Қайталап көріңіз!");
   }
+button.disabled = false;
  }, "image/jpeg", 0.8);
 }
 </script>
